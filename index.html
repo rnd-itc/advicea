@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07111E">
+<title>ماذا كنت سأقول لصديقي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{height:100%;-webkit-text-size-adjust:100%;}
+body{min-height:100dvh;font-family:'Cairo',sans-serif;color:#EEF4F4;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:#07111E;}
+#app{direction:rtl;min-height:100dvh;position:relative;overflow-x:hidden;background:#07111E;}
+#app::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 50% at 15% 10%,rgba(11,74,71,0.75) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 85% 15%,rgba(11,31,74,0.80) 0%,transparent 65%),radial-gradient(ellipse 55% 45% at 80% 85%,rgba(92,18,53,0.65) 0%,transparent 65%),radial-gradient(ellipse 50% 55% at 20% 88%,rgba(90,68,0,0.60) 0%,transparent 65%),radial-gradient(ellipse 70% 70% at 50% 50%,rgba(7,17,30,0.60) 0%,transparent 100%);pointer-events:none;z-index:0;}
+#app::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(94,207,202,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(94,207,202,0.04) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(90px);}
+.o1{width:300px;height:300px;top:-60px;right:-60px;background:rgba(20,117,111,0.22);animation:drift1 12s ease-in-out infinite alternate;}
+.o2{width:260px;height:260px;bottom:-40px;left:-50px;background:rgba(26,58,138,0.25);animation:drift2 15s ease-in-out infinite alternate;}
+.o3{width:200px;height:200px;top:45%;left:60%;background:rgba(156,31,82,0.18);animation:drift3 10s ease-in-out infinite alternate;}
+.o4{width:160px;height:160px;top:20%;left:10%;background:rgba(154,116,0,0.15);animation:drift4 18s ease-in-out infinite alternate;}
+@keyframes drift1{from{transform:translate(0,0)}to{transform:translate(30px,40px)}}
+@keyframes drift2{from{transform:translate(0,0)}to{transform:translate(-20px,-30px)}}
+@keyframes drift3{from{transform:translate(0,0)}to{transform:translate(-40px,20px)}}
+@keyframes drift4{from{transform:translate(0,0)}to{transform:translate(20px,-25px)}}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.07);z-index:100;}
+#prog-fill{height:100%;background:linear-gradient(90deg,#14756F,#6B96E8,#9C1F52,#9A7400);background-size:300% 100%;animation:prog-shift 4s linear infinite;border-radius:0 2px 2px 0;transition:width .45s cubic-bezier(.4,0,.2,1);}
+@keyframes prog-shift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:max(env(safe-area-inset-top),1.6rem) 1.2rem max(env(safe-area-inset-bottom),2rem);position:relative;z-index:2;animation:fade-up .35s ease;}
+@keyframes fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.screen.hidden{display:none!important;}
+.back-row{width:100%;max-width:480px;padding:.6rem 0 1rem;}
+.back-btn{background:rgba(94,207,202,0.07);border:1px solid rgba(94,207,202,0.18);border-radius:50px;padding:8px 16px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:500;color:rgba(94,207,202,.6);cursor:pointer;transition:background .15s,color .15s;}
+.back-btn:active{background:rgba(94,207,202,.14);color:#5ECFCA;}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;color:#9A7400;text-transform:uppercase;margin-bottom:.6rem;text-align:center;}
+.title{font-size:clamp(22px,6.5vw,30px);font-weight:900;color:#EEF4F4;text-align:center;line-height:1.25;margin-bottom:.5rem;}
+.sub{font-size:clamp(14px,4vw,16px);font-weight:400;color:rgba(238,244,244,.45);text-align:center;line-height:1.55;margin-bottom:1.6rem;}
+.hero-icon{font-size:64px;margin-bottom:1rem;animation:pulse-icon 3.5s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(94,207,202,0.35));}
+@keyframes pulse-icon{0%,100%{transform:scale(1);filter:drop-shadow(0 0 18px rgba(94,207,202,.3))}50%{transform:scale(1.07);filter:drop-shadow(0 0 34px rgba(94,207,202,.55))}}
+.intro-card{width:100%;max-width:420px;background:rgba(11,74,71,0.18);border:1px solid rgba(94,207,202,0.18);border-radius:22px;padding:1.4rem;margin-bottom:1.8rem;font-size:clamp(14px,4vw,15px);color:rgba(238,244,244,.65);line-height:1.7;text-align:center;}
+.intro-card strong{color:#5ECFCA;font-weight:700;}
+.sit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px;margin-bottom:1.2rem;}
+.sit-btn{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 10px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transition:background .18s,border-color .18s,transform .12s,box-shadow .18s;user-select:none;position:relative;overflow:hidden;}
+.sit-btn[data-sid="siren"]{--sc:rgba(94,207,202,.5);--sb:rgba(11,74,71,.25);}
+.sit-btn[data-sid="panic"]{--sc:rgba(107,150,232,.5);--sb:rgba(11,31,74,.25);}
+.sit-btn[data-sid="fight"]{--sc:rgba(224,90,138,.5);--sb:rgba(92,18,53,.22);}
+.sit-btn[data-sid="sad"]{--sc:rgba(107,150,232,.5);--sb:rgba(11,31,74,.25);}
+.sit-btn[data-sid="pressure"]{--sc:rgba(212,170,48,.5);--sb:rgba(90,68,0,.25);}
+.sit-btn[data-sid="lonely"]{--sc:rgba(94,207,202,.5);--sb:rgba(11,74,71,.22);}
+.sit-btn[data-sid="conflict"]{--sc:rgba(224,90,138,.5);--sb:rgba(92,18,53,.22);}
+.sit-btn[data-sid="frozen"]{--sc:rgba(107,150,232,.5);--sb:rgba(11,31,74,.25);}
+.sit-btn.sel,.sit-btn:active{background:var(--sb,rgba(94,207,202,.08));border-color:var(--sc,rgba(94,207,202,.5));box-shadow:0 0 18px var(--sc,rgba(94,207,202,.2));transform:scale(.97);}
+.sit-icon{font-size:clamp(26px,8vw,32px);line-height:1;}
+.sit-lbl{font-size:clamp(12px,3.5vw,14px);font-weight:700;color:#EEF4F4;line-height:1.25;}
+.sit-sub{font-size:11px;font-weight:400;color:rgba(238,244,244,.38);line-height:1.3;}
+.main-btn{position:relative;overflow:hidden;border:none;border-radius:50px;width:100%;max-width:340px;padding:16px;font-family:'Cairo',sans-serif;font-size:17px;font-weight:900;color:#EEF4F4;cursor:pointer;background:linear-gradient(135deg,#0B4A47 0%,#14756F 35%,#1A3A8A 65%,#0B1F4A 100%);box-shadow:0 6px 30px rgba(20,117,111,.35),0 0 0 1px rgba(94,207,202,.2);transition:transform .12s,opacity .2s,box-shadow .2s;margin-top:auto;}
+.main-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(94,207,202,.15),transparent 60%);border-radius:50px;}
+.main-btn:active{transform:scale(.97);box-shadow:0 3px 14px rgba(20,117,111,.3);}
+.main-btn:disabled{opacity:.28;cursor:default;}
+.ghost-btn{background:none;border:1.5px solid rgba(94,207,202,.18);border-radius:50px;padding:12px 28px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:500;color:rgba(94,207,202,.55);cursor:pointer;transition:border-color .15s,color .15s,background .15s;}
+.ghost-btn:active{border-color:rgba(94,207,202,.4);color:#5ECFCA;background:rgba(94,207,202,.06);}
+.friend-box{width:100%;max-width:480px;background:rgba(11,31,74,0.3);border:1px solid rgba(107,150,232,.22);border-radius:24px;padding:1.4rem;margin-bottom:1.2rem;}
+.friend-scene{display:flex;align-items:flex-start;gap:12px;}
+.friend-avatar{width:48px;height:48px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#0B4A47,#1A3A8A);border:1.5px solid rgba(94,207,202,.3);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.friend-bubble{flex:1;background:rgba(11,31,74,0.5);border:1px solid rgba(107,150,232,.2);border-radius:4px 16px 16px 16px;padding:11px 14px;font-size:clamp(14px,3.8vw,15px);color:rgba(238,244,244,.75);line-height:1.55;font-style:italic;}
+.prompt-q{font-size:clamp(16px,4.5vw,20px);font-weight:700;color:#EEF4F4;line-height:1.4;text-align:center;margin-bottom:1.2rem;}
+.quick-wrap{width:100%;max-width:480px;margin-bottom:1rem;}
+.quick-lbl{font-size:10px;font-weight:700;letter-spacing:1.8px;color:rgba(212,170,48,.55);margin-bottom:.7rem;text-transform:uppercase;}
+.quick-btns{display:flex;flex-wrap:wrap;gap:8px;}
+.quick-btn{background:rgba(90,68,0,.2);border:1.5px solid rgba(154,116,0,.3);border-radius:50px;padding:8px 14px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:500;color:rgba(212,170,48,.8);cursor:pointer;transition:background .15s,border-color .15s,color .15s;}
+.quick-btn:active{background:rgba(154,116,0,.3);}
+.quick-btn.chosen{background:rgba(154,116,0,.28);border-color:rgba(212,170,48,.7);color:#D4AA30;box-shadow:0 0 12px rgba(154,116,0,.25);}
+.msg-wrap{width:100%;max-width:480px;margin-bottom:1.2rem;}
+.msg-area{width:100%;min-height:110px;background:rgba(11,74,71,0.15);border:1.5px solid rgba(94,207,202,.18);border-radius:18px;padding:14px 16px;font-family:'Cairo',sans-serif;font-size:15px;color:#EEF4F4;resize:none;outline:none;transition:border-color .2s,background .2s;line-height:1.6;direction:rtl;}
+.msg-area:focus{border-color:rgba(94,207,202,.5);background:rgba(11,74,71,.22);}
+.msg-area::placeholder{color:rgba(238,244,244,.22);}
+.mirror-card{width:100%;max-width:480px;position:relative;overflow:hidden;border-radius:28px;padding:1.8rem 1.5rem;margin-bottom:1rem;background:linear-gradient(145deg,rgba(11,74,71,.35) 0%,rgba(11,31,74,.4) 50%,rgba(92,18,53,.25) 100%);border:1px solid rgba(94,207,202,.18);}
+.mirror-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 20% 0%,rgba(94,207,202,.08) 0%,transparent 70%),radial-gradient(ellipse 60% 50% at 80% 100%,rgba(156,31,82,.08) 0%,transparent 70%);pointer-events:none;}
+.mirror-tag{display:inline-block;background:rgba(94,207,202,.1);border:1px solid rgba(94,207,202,.28);border-radius:50px;padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#5ECFCA;margin-bottom:1.1rem;text-transform:uppercase;}
+.mirror-msg{font-size:clamp(18px,5.5vw,24px);font-weight:700;color:#EEF4F4;line-height:1.55;text-align:center;margin-bottom:1.2rem;text-shadow:0 0 30px rgba(94,207,202,.2);}
+.mirror-divider{width:60px;height:2px;margin:0 auto 1.1rem;background:linear-gradient(90deg,transparent,rgba(94,207,202,.4),transparent);border-radius:2px;}
+.mirror-reflection{font-size:clamp(13px,3.8vw,15px);font-weight:400;color:rgba(238,244,244,.5);text-align:center;line-height:1.6;}
+.tip-card{width:100%;max-width:480px;background:rgba(92,18,53,0.15);border:1px solid rgba(156,31,82,.22);border-radius:22px;padding:1.2rem 1.3rem;margin-bottom:1.2rem;}
+.tip-hdr{font-size:10px;font-weight:700;letter-spacing:1.8px;color:rgba(224,90,138,.65);margin-bottom:.8rem;text-transform:uppercase;}
+.tip-steps{display:flex;flex-direction:column;gap:10px;}
+.tip-step{display:flex;align-items:flex-start;gap:10px;}
+.tip-num{width:22px;height:22px;border-radius:50%;flex-shrink:0;background:rgba(156,31,82,.25);border:1px solid rgba(224,90,138,.35);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:rgba(224,90,138,.9);margin-top:1px;}
+.tip-txt{font-size:clamp(13px,3.8vw,15px);color:rgba(238,244,244,.75);line-height:1.55;font-weight:400;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
+  <div id="prog"><div id="prog-fill" style="width:0%"></div></div>
+  <div id="root"></div>
+</div>
+<script>
+(function(){
+var SITS=[
+  {id:'siren',icon:'🚨',label:'إنذار',sub:'قصف / أمني',
+   scene:'هناك إنذار. القلب يدق بقوة، ربما لست بجانب عائلتك، ربما أنت وحدك.',
+   quick:['سيمضي هذا','حمّيت نفسك — هذا الأهم','لست وحدك في هذا','مسموح أن تخاف، هذا طبيعي','فعلت بالضبط ما يجب'],
+   tips:['منخفض ومحمي — هذا كل شيء الآن. اجلس/ي بجانب جدار داخلي وانزل/ي للأرض.','اعدد/ي للخلف: 10، 9، 8... العدّ يعيدك للحظة الآن.','أرسل/ي رسالة قصيرة لشخص تثق/ين به بأنك بأمان — هذا يربط.']},
+  {id:'panic',icon:'💨',label:'قلق / ذعر',sub:'القلب يدق / تنفس',
+   scene:'القلب يدق بسرعة كبيرة، يصعب التنفس كما ينبغي، كل الجسم في تأهب.',
+   quick:['سيمضي هذا، دائماً يمضي','جسدك يحميك','أنت بأمان الآن','لا داعي لفعل أي شيء سوى التنفس'],
+   tips:['ضع/ي يداً على بطنك. للداخل — البطن ترتفع. للخارج — تنزل. هذا فقط.','جد/ي 5 أشياء تراها الآن. قلها/قوليها بصوت.','القدم على الأرض — أشعر/ي بها. أنت هنا.']},
+  {id:'fight',icon:'🔥',label:'غضب شديد',sub:'انفجار / شجار',
+   scene:'غاضب/ة جداً — ربما بعد شجار، ربما موقف يبدو ظالماً تماماً.',
+   quick:['غضبك منطقي','مسموح أن تشعر/ي هكذا','لا يجب الرد الآن','الغضب يمضي، الكلمات تبقى'],
+   tips:['قبل أن تفعل/ي شيئاً — خذ/خذي 5 دقائق. فقط 5.','تحرّك/ي: مشي، قفز، أي شيء يخرج الطاقة من الجسم.','اكتب/ي ما حدث — لنفسك، لا لإرساله — فقط لإخراجه.']},
+  {id:'sad',icon:'🌧',label:'حزن عميق',sub:'بكاء / ألم',
+   scene:'حزين/ة جداً — ربما حدث شيء صعب، ربما كل شيء ثقيل جداً.',
+   quick:['مسموح لك البكاء، هذا ليس ضعفاً','لا يجب أن تشرح/ي لأحد','سيتغير هذا، حتى لو ليس الآن','أنا هنا معك'],
+   tips:['لا تحاول/ي إصلاح الألم الآن. فقط دعه يكون.','لفّ/ي نفسك — بطانية، وسادة، دفء. الجسم يحتاج عزاء.','حين تشعر/ين بخفة أكبر — أرسل/ي رسالة لشخص واحد. فقط "فكّر بي".']},
+  {id:'pressure',icon:'⚡',label:'ضغط / عبء',sub:'امتحانات / توقعات',
+   scene:'كل شيء يقع عليك في وقت واحد — توقعات، مواعيد، إحساس بأنه لن يكفي أبداً.',
+   quick:['لا يجب فعل كل شيء الآن','ببطء ببطء — هذا أيضاً يصل','الاستراحة ليست إهدار وقت','ما الأهم الآن؟ هذا فقط.'],
+   tips:['اكتب/ي كل ما يضغط — وحدّد/ي فقط واحداً يمكن إنهاؤه اليوم.','استراحة 10 دقائق بدون شاشة تصنع عجائب للرأس.','اسأل/ي: بعد سنة، كم سيكون هذا مهماً؟']},
+  {id:'lonely',icon:'🌑',label:'وحدة',sub:'وحيد/ة / غير مفهوم/ة',
+   scene:'تشعر/ين بالوحدة الكاملة — ربما حتى بين الناس — كأن لا أحد يفهم.',
+   quick:['هذا الشعور حقيقي ومؤلم','لا شيء خطأ فيك','مسموح لك طلب التواصل','أؤمن بك حتى حين لا تؤمن'],
+   tips:['أرسل/ي رسالة لشخص واحد — لا داعي لإخبار كل شيء، فقط "مرحباً". يكفي هذا.','اكتب/ي شيئاً واحداً أنت/ِ جيد/ة فيه — اكتب/ه حرفياً.','اخرج/ي لمكان فيه ناس، حتى بدون كلام. الحضور يساعد.']},
+  {id:'conflict',icon:'🌀',label:'شجار / خيانة',sub:'مع صديق/ة / عائلة',
+   scene:'كان هناك شجار، أو أن شخصاً تحبه آذى، انقطع، أو فعل شيئاً يؤلم جداً.',
+   quick:['هذا الألم منطقي','لا يجب اتخاذ أي قرار الآن','مسموح لك أن تكون متأذياً/ة','خذ/خذي وقتاً لنفسك قبل القرارات'],
+   tips:['لا ترسل/ي رسائل مهمة حين يكون الألم أكبر. انتظر/ي ساعة واحدة.','اكتب/ي ما آلمك أكثر — ولماذا. لا لإرساله، فقط للفهم.','اسأل/ي: ماذا أريد/ين أن يحدث؟ كيف يمكن قوله بدون تخريب؟']},
+  {id:'frozen',icon:'❄️',label:'تجمّد',sub:'لا أستطيع التحرك',
+   scene:'تعرف/ين أنك تحتاج فعل شيئاً — لكن لا يمكن التحرك. كل شيء ثقيل جداً.',
+   quick:['هذا ليس كسلاً — هذا عبء','جسدك يحميك بطريقته','خطوة صغيرة — هذا كل ما يلزم','لا داعي لتفسير أي شيء لأحد'],
+   tips:['خطوة واحدة. لا القائمة كلها — فقط واحدة صغيرة يمكن فعلها الآن.','غيّر/ي الموقع الجسدي — قم/ي، اذهب/ي لغرفة أخرى، افتح/ي نافذة.','اشرب/ي كوب ماء واجلس/ي خارجاً دقيقة. الجسم يحتاج إشارة بأن كل شيء بخير.']}
+];
+
+var S={sit:null,msg:'',chosenQuick:null};
+var hist=[];
+var PROG={'s-intro':0,'s-sit':25,'s-friend':58,'s-mirror':100};
+
+function show(id,push){
+  if(push!==false) hist.push(id);
+  document.getElementById('prog-fill').style.width=(PROG[id]||50)+'%';
+  document.getElementById('root').innerHTML=render(id);
+  bind(id);window.scrollTo(0,0);
+}
+function goBack(){hist.pop();var p=hist.pop()||'s-intro';show(p,false);}
+
+function render(id){
+  if(id==='s-intro') return rIntro();
+  if(id==='s-sit') return rSit();
+  if(id==='s-friend') return rFriend();
+  if(id==='s-mirror') return rMirror();
+  return '';
+}
+
+function rIntro(){
+  return '<div class="screen" style="justify-content:center;gap:.6rem;">'
+    +'<div class="hero-icon">🫂</div>'
+    +'<div class="eyebrow">للحظات الصعبة</div>'
+    +'<div class="title" style="font-size:clamp(26px,8vw,36px);">ماذا كنت<br>سأقول لصديقي؟</div>'
+    +'<div class="sub">أحياناً من الأسهل معرفة ما نقوله لآخرين<br>منه لأنفسنا. هيا نستخدم ذلك.</div>'
+    +'<div class="intro-card">'
+    +'حين يصعب الأمر، يبدو أننا لا نعرف ما نفعله.<br>'
+    +'لكن لو كان <strong>صديقك/ِ</strong> في هذا الموقف —<br>'
+    +'لكنت تعرف/ين بالضبط ما تقول/ين.<br><br>'
+    +'هذه الأداة ستساعدك قول ذلك <strong>لنفسك</strong>.'
+    +'</div>'
+    +'<button class="main-btn" id="start-btn" style="margin-top:.5rem;">هيا نبدأ ←</button>'
+    +'</div>';
+}
+
+function rSit(){
+  var btns=SITS.map(function(s){
+    var sel=S.sit&&S.sit.id===s.id;
+    return '<div class="sit-btn'+(sel?' sel':'')+'" data-sid="'+s.id+'">'
+      +'<span class="sit-icon">'+s.icon+'</span>'
+      +'<span class="sit-lbl">'+s.label+'</span>'
+      +'<span class="sit-sub">'+s.sub+'</span>'
+      +'</div>';
+  }).join('');
+  return '<div class="screen">'
+    +'<div class="back-row"><button class="back-btn" id="bbtn">← رجوع</button></div>'
+    +'<div class="eyebrow">الخطوة 1 من 2</div>'
+    +'<div class="title">ماذا يحدث الآن؟</div>'
+    +'<div class="sub">اختر/ي الموقف الذي يصف اللحظة أكثر</div>'
+    +'<div class="sit-grid">'+btns+'</div>'
+    +'<button class="main-btn" id="mbtn"'+(S.sit?'':' disabled')+'>تابع/ي ←</button>'
+    +'</div>';
+}
+
+function rFriend(){
+  if(!S.sit) return '';
+  var st=S.sit;
+  var qbtns=st.quick.map(function(q){
+    var ch=S.chosenQuick===q;
+    return '<button class="quick-btn'+(ch?' chosen':'')+'" data-q="'+encodeURIComponent(q)+'">'+q+'</button>';
+  }).join('');
+  return '<div class="screen">'
+    +'<div class="back-row"><button class="back-btn" id="bbtn">← رجوع</button></div>'
+    +'<div class="eyebrow">الخطوة 2 من 2</div>'
+    +'<div class="friend-box">'
+    +'<div class="friend-scene"><div class="friend-avatar">🧑</div><div class="friend-bubble">'+st.scene+'</div></div>'
+    +'</div>'
+    +'<div class="prompt-q">ماذا كنت سأقول لصديقي/ِ<br>الذي/التي هو/هي في هذا الموقف تماماً؟</div>'
+    +'<div class="quick-wrap">'
+    +'<div class="quick-lbl">اضغط/ي للاختيار — أو اكتب/ي بنفسك:</div>'
+    +'<div class="quick-btns">'+qbtns+'</div>'
+    +'</div>'
+    +'<div class="msg-wrap"><textarea class="msg-area" id="msg-area" placeholder="اكتب/ي ما كنت ستقول..." maxlength="300">'+escHtml(S.msg)+'</textarea></div>'
+    +'<button class="main-btn" id="mbtn"'+(S.msg||S.chosenQuick?'':' disabled')+'>أرِني ←</button>'
+    +'</div>';
+}
+
+function rMirror(){
+  if(!S.sit) return '';
+  var st=S.sit;
+  var msg=S.msg||S.chosenQuick||'';
+  var reflections={
+    siren:'لحظة. الكلمات التي كتبتها/ِ — هذا ما تحتاج سماعه الآن. خذ/ي نفساً واحداً. أنت محمي/ة.',
+    panic:'جسدك أرسل إنذاراً — لكنك بخير. هذه الكلمات حقيقية. دعها/دعيها تدخل.',
+    fight:'الغضب منطقي. وما قلته/ِ لصديقك — يمكن قوله لنفسك أيضاً. أنت تستحق/ين نفس الصبر.',
+    sad:'الحزن حقيقي. لا تحتاج/ين أن تكون/ي قوياً/ة الآن. ما كتبته/ِ — دعه/دعيه يلامسك.',
+    pressure:'الضغط حقيقي. لكن ما كتبته/ِ أيضاً حقيقي. واحدة صغيرة. الآن.',
+    lonely:'الوحدة تؤلم. أنت تستحق/ين التواصل. ما قلته/ِ لصديقك — قله/قوليه لنفسك، حرفياً.',
+    conflict:'الألم منطقي. لا يجب أن تقرر/ي شيئاً الآن. فقط أعطِ/أعطي نفسك مساحة.',
+    frozen:'حتى التجمّد استجابة منطقية. واحدة صغيرة — هذا كل شيء. ما كتبته/ِ — خذه/خذيه بجدية.',
+  };
+  var ref=reflections[st.id]||'ما قلته/ِ لصديقك — أنت تستحق/ين سماعه لنفسك أيضاً.';
+  var stepsHtml=st.tips.map(function(t,i){
+    return '<div class="tip-step"><div class="tip-num">'+(i+1)+'</div><div class="tip-txt">'+t+'</div></div>';
+  }).join('');
+  return '<div class="screen">'
+    +'<div class="mirror-card">'
+    +'<div class="mirror-tag">الآن قل/ي هذا لنفسك</div>'
+    +'<div class="mirror-msg">'+escHtml(msg)+'</div>'
+    +'<div class="mirror-divider"></div>'
+    +'<div class="mirror-reflection">'+ref+'</div>'
+    +'</div>'
+    +'<div class="tip-card">'
+    +'<div class="tip-hdr">'+st.icon+' ما الذي يساعد أيضاً الآن</div>'
+    +'<div class="tip-steps">'+stepsHtml+'</div>'
+    +'</div>'
+    +'<button class="ghost-btn" id="restart">↺ موقف آخر</button>'
+    +'</div>';
+}
+
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function bind(id){
+  var bb=document.getElementById('bbtn');if(bb) bb.addEventListener('click',goBack);
+  if(id==='s-intro'){document.getElementById('start-btn').addEventListener('click',function(){show('s-sit');});}
+  if(id==='s-sit'){
+    document.querySelectorAll('[data-sid]').forEach(function(b){
+      b.addEventListener('click',function(){var sid=b.getAttribute('data-sid');S.sit=SITS.filter(function(x){return x.id===sid;})[0];S.msg='';S.chosenQuick=null;show('s-sit');});
+    });
+    var mb=document.getElementById('mbtn');if(mb) mb.addEventListener('click',function(){show('s-friend');});
+  }
+  if(id==='s-friend'){
+    document.querySelectorAll('[data-q]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var q=decodeURIComponent(b.getAttribute('data-q'));
+        S.chosenQuick=q;S.msg=q;
+        var ta=document.getElementById('msg-area');if(ta) ta.value=q;
+        document.querySelectorAll('[data-q]').forEach(function(x){x.classList.remove('chosen');});
+        b.classList.add('chosen');updateMBtn();
+      });
+    });
+    var ta=document.getElementById('msg-area');
+    if(ta){ta.addEventListener('input',function(){S.msg=ta.value;if(ta.value!==S.chosenQuick) S.chosenQuick=null;document.querySelectorAll('[data-q]').forEach(function(x){x.classList.toggle('chosen',decodeURIComponent(x.getAttribute('data-q'))===ta.value);});updateMBtn();});}
+    function updateMBtn(){var mb2=document.getElementById('mbtn');if(mb2) mb2.disabled=!(S.msg.trim()||S.chosenQuick);}
+    var mb=document.getElementById('mbtn');if(mb) mb.addEventListener('click',function(){if(S.msg.trim()||S.chosenQuick) show('s-mirror');});
+  }
+  if(id==='s-mirror'){document.getElementById('restart').addEventListener('click',function(){S={sit:null,msg:'',chosenQuick:null};hist=[];show('s-sit');});}
+}
+
+function init(){hist=[];show('s-intro');}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+</body>
+</html>
